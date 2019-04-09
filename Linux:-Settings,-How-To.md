@@ -9,7 +9,7 @@ Linux: Settings, How To
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
-- [Ubuntu - system & settings](#ubuntu---system-&-settings)
+- [Ubuntu - system & settings](#ubuntu---system--settings)
   - [System settings](#system-settings)
   - [Compiz](#compiz)
   - [Nvidia drivers](#nvidia-drivers)
@@ -18,6 +18,8 @@ Linux: Settings, How To
     - [Info](#info)
   - [File system](#file-system)
     - [Mount partitions](#mount-partitions)
+- [Windows Subsystem for Windows (WSL)](#windows-subsystem-for-windows-wsl)
+  - [Mounting](#mounting)
 - [OS](#os)
   - [File paths terminology](#file-paths-terminology)
 - [Applications](#applications)
@@ -28,6 +30,8 @@ Linux: Settings, How To
   - [Git Cheat Sheet](#git-cheat-sheet)
     - [Remote](#remote)
       - [Show remote url](#show-remote-url)
+      - [Rename](#rename)
+      - [Add](#add)
     - [Submodules](#submodules)
       - [Starting](#starting)
       - [Clone a proj with submodules:](#clone-a-proj-with-submodules)
@@ -35,6 +39,12 @@ Linux: Settings, How To
         - [Pulling in Upstream Change](#pulling-in-upstream-change)
         - [Workin on a submodule](#workin-on-a-submodule)
         - [Publishing Submodule Changes](#publishing-submodule-changes)
+    - [Rebase](#rebase)
+      - [Example 1](#example-1)
+      - [Example 2](#example-2)
+    - [Workflow](#workflow)
+      - [Debug & Fix branches. Rebasing](#debug--fix-branches-rebasing)
+  - [SVN](#svn)
   - [VIM](#vim)
     - [Plugins](#plugins)
       - [Vundle](#vundle)
@@ -59,6 +69,15 @@ Linux: Settings, How To
   - [GCC](#gcc)
     - [Linking](#linking)
     - [Get gcc build options and default directories](#get-gcc-build-options-and-default-directories)
+    - [Install from sources](#install-from-sources)
+  - [LLVM & clang](#llvm--clang)
+    - [Install from source](#install-from-source)
+      - [Various](#various)
+      - [Example install 3.7.1 final](#example-install-371-final)
+      - [Extra: libclang Python bindings](#extra-libclang-python-bindings)
+        - [manual pseudo-install](#manual-pseudo-install)
+    - [Check instalation](#check-instalation)
+    - [GNU vs LLVM C/C++ libraries](#gnu-vs-llvm-cc-libraries)
   - [gdb](#gdb)
   - [Environment Modules](#environment-modules)
     - [Install and first use](#install-and-first-use)
@@ -66,7 +85,7 @@ Linux: Settings, How To
     - [Config](#config)
   - [BOOST (outdated)](#boost-outdated)
   - [ANTLR V3](#antlr-v3)
-  - [Eclipse (outdated version & instructions)](#eclipse-outdated-version-&-instructions)
+  - [Eclipse (outdated version & instructions)](#eclipse-outdated-version--instructions)
   - [Java libraries (outdated instructions)](#java-libraries-outdated-instructions)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -219,6 +238,24 @@ udisksctl mount --block-device /dev/disk/by-uuid/<uuid>
 
 automount on login:<br/>
 from GUI: Startup Applications
+
+# Windows Subsystem for Windows (WSL)
+
+## Mounting
+
+Create and edit `/etc/wsl.conf`
+
+```
+[automount]
+options= "dmask=002,metadata"
+```
+
+When mounting host fs, this will:
+
+* `dmask=002` mask the other write permissions on folders so that `ls` doesn't show a blue background for them 
+* `metadata` allow to change permissions `chmod`. Without it all files have the execute permission
+
+More: <https://devblogs.microsoft.com/commandline/chmod-chown-wsl-improvements/>
 
 OS
 ==
