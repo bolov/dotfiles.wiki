@@ -241,7 +241,15 @@ from GUI: Startup Applications
 
 # Windows Subsystem for Windows (WSL)
 
-## Mounting
+## Ubuntu
+
+To start on current dir:
+
+```bash
+ubuntu run
+```
+
+## Mounting FS
 
 Create and edit `/etc/wsl.conf`
 
@@ -250,12 +258,83 @@ Create and edit `/etc/wsl.conf`
 options= "dmask=002,metadata"
 ```
 
-When mounting host fs, this will:
+When mounting host fs:
 
 * `dmask=002` mask the other write permissions on folders so that `ls` doesn't show a blue background for them 
-* `metadata` allow to change permissions `chmod`. Without it all files have the execute permission
+* `metadata` allows to change permissions `chmod`. Without it all files have the execute permission
 
 More: <https://devblogs.microsoft.com/commandline/chmod-chown-wsl-improvements/>
+
+## Terminal
+
+The WSL windows terminal doesn't pass <kbd>CTRL-digit</kbd> shortcuts so they don't work in Vim.
+
+To check shortcuts. In linux:
+
+```bash
+od -c
+```
+
+Terminals tested:
+
+| Terminal       | About   | Pro          | Con                                                    |
+| -------------- | ------- | ------------ | ------------------------------------------------------ |
+| Cmder          |         |              | is ConEmu plus other features (bash, readline related) |
+| ConEmu         | best    |              |                                                        |
+| Terminus       | node.js | pretty       | slow to start                                          |
+| FluentTerminal | UWP     | looks modern | resize, `clear` doesn't work                           |
+
+### ConEmu
+
+#### Tasks:
+
+| task          | cmd          |
+| ------------- | ------------ |
+| {Ubuntu}      | `ubuntu`     |
+| {Ubuntu Here} | `ubuntu run` |
+
+#### Ubuntu theme:
+
+<https://superuser.com/questions/497240/ubuntu-purple-terminal-colors-in-conemu>
+
+Color scheme Ubuntu exists. Do just the background part
+
+## X Server & Copy-Paste
+
+### X Server
+
+In Windows: Install [VcXSrv](https://sourceforge.net/projects/vcxsrv/)
+
+In WSL: in `.bashrc`: `export DISPLAY=0.0`
+
+### Clipboard
+
+```bash
+echo yolo | clip.exe
+```
+
+#### Vim
+
+Check if vim was compiled with clipboard
+
+```bash
+vim --version | grep clipboard
+// should should +clipboard, not -clipboard
+```
+
+If not, check which vim is installed
+
+```bash
+sudo apt list --installed | grep vim
+```
+
+And uninstall them (default is `vim-tiny` and `vim` which don't have clipboard)
+
+```bash
+sudo apt install vim-gnome
+```
+
+<https://superuser.com/questions/1291425/windows-subsystem-linux-make-vim-use-the-clipboard>
 
 OS
 ==
@@ -266,27 +345,25 @@ File paths terminology
 
 http://stackoverflow.com/q/2235173
 
-| Name                   | /home/pk/foo.src        | /home/pk/dir/       |
-|------------------------|-------------------------|---------------------|
-| path                   | **/home/pk/foo.src**    | **/home/pk/dir**    |
-| file path              | **/home/pk/foo.src**    | -                   |
-| directory              | -                       | **/home/pk/dir**    |
-| dirname<sup>Unix</sup> | <b>/home/pk/</b>foo.src | <b>/home/pk/</b>dir |
-| basename<sup>Unix</sup>| /home/pk/**foo.src**    | /home/pk/**dir**    |
-| filename               | /home/pk/**foo.src**    | -                   |
-| stem <sup>*Boost*<sup> | /home/pk/**foo**.src    | -                   |
-| extension              | /home/pk/foo<b>.src</b> | -                   |
+| Name                    | /home/pk/foo.src        | /home/pk/dir/       |
+| ----------------------- | ----------------------- | ------------------- |
+| path                    | **/home/pk/foo.src**    | **/home/pk/dir**    |
+| file path               | **/home/pk/foo.src**    | -                   |
+| directory               | -                       | **/home/pk/dir**    |
+| dirname<sup>Unix</sup>  | <b>/home/pk/</b>foo.src | <b>/home/pk/</b>dir |
+| basename<sup>Unix</sup> | /home/pk/**foo.src**    | /home/pk/**dir**    |
+| filename                | /home/pk/**foo.src**    | -                   |
+| stem <sup>*Boost*</sup> | /home/pk/**foo**.src    | -                   |
+| extension               | /home/pk/foo<b>.src</b> | -                   |
 
 
 Applications
 ============
 
-BASH
+Shell & BASH
 ----
 
 ### Config files
-
-http://www.joshstaiger.org/archives/2005/07/bash_profile_vs.html
 
 When:
 
@@ -306,6 +383,9 @@ What:
  - `~/.bashrc` has anything you'd want at an interactive command line.
     Command prompt, `EDITOR` variable, bash aliases for my use
 
+http://www.joshstaiger.org/archives/2005/07/bash_profile_vs.html
+
+<https://serverfault.com/questions/261802/what-are-the-functional-differences-between-profile-bash-profile-and-bashrc>
 
 Options pt (read) input (completion):
 

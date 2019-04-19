@@ -40,6 +40,7 @@ Bash
   - TODO: make `.bashrc.d`
 
 - [inputrc](../blob/master/inputrc)
+
   - link: `~/.inputrc`
 
 - [navigator.py](../blob/master/navigator.py)
