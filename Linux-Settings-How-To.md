@@ -293,7 +293,7 @@ Terminals tested:
 | {Ubuntu}      | `ubuntu`     |
 | {Ubuntu Here} | `ubuntu run` |
 
-#### Ubuntu theme:
+## Ubuntu theme:
 
 <https://superuser.com/questions/497240/ubuntu-purple-terminal-colors-in-conemu>
 
@@ -376,20 +376,24 @@ What:
 
  - `~/.bash_profile` should be super-simple and just load `.profile` and
     `.bashrc` (in that order)
-
  - `~/.profile` has the stuff NOT specifically
     related to bash, such as environment variables (`PATH` and friends)
-
  - `~/.bashrc` has anything you'd want at an interactive command line.
     Command prompt, `EDITOR` variable, bash aliases for my use
 
-http://www.joshstaiger.org/archives/2005/07/bash_profile_vs.html
+* `~/.inputrc` :
 
-<https://serverfault.com/questions/261802/what-are-the-functional-differences-between-profile-bash-profile-and-bashrc>
+  > Settings that are in the `.inputrc` file affect all programs that use the [GNU readline library](https://tiswww.case.edu/php/chet/readline/rltop.html), not just `bash`.
+  >
+  > GNU Readline is described as:
+  >
+  > > ... A set of functions for use by applications that allow users to edit command lines as they are typed in
 
-Options pt (read) input (completion):
+[`.bash_profile` vs `.bashrc`](<http://www.joshstaiger.org/archives/2005/07/bash_profile_vs.html>)
 
-`~/.inputrc`
+[Differences between `.profile` `.bash_profile` and `.bashrc`](https://serverfault.com/questions/261802/what-are-the-functional-differences-between-profile-bash-profile-and-bashrc)
+
+[Difference between `.bashrc` and `.inputrc`](https://unix.stackexchange.com/questions/424471/whats-the-difference-between-bashrc-and-inputrc)
 
 
 Git
@@ -612,13 +616,14 @@ VIM
 
 #### Vundle
 
-https://github.com/gmarik/Vundle.vim
+<https://github.com/VundleVim/Vundle.vim>
 
 ```sh
-git clone https://github.com/gmarik/Vundle.vim.git ~/.vim/bundle/Vundle.vim
+git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
 ```
 
-Local plugins with Vundle:
+##### Local plugins with Vundle:
+
   - put in folder `~/opt/vim-plugins/`
   - script file needs to be in folder plugin
   - `git init && git add . && git commit`

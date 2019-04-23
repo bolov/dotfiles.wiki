@@ -17,6 +17,18 @@ Personal configuration files for Ubuntu.
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+## All
+
+```bash
+ln -s ~/.dotfiles/shell/bash_profile ~/.bash_profile
+ln -s ~/.dotfiles/shell/profile ~/.profile
+ln -s ~/.dotfiles/shell/bashrc ~/.bashrc
+ln -s ~/.dotfiles/shell/inputrc ~/.inputrc
+
+ln -s ~/.dotfiles/git/gitconfig ~/.gitconfig
+
+ln -s ~/.dotfiles/vim/vimrc ~/.vimrc
+```
 
 Bash
 ----
