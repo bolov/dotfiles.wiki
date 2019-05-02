@@ -284,20 +284,63 @@ Terminals tested:
 | Terminus       | node.js | pretty       | slow to start                                          |
 | FluentTerminal | UWP     | looks modern | resize, `clear` doesn't work                           |
 
-### ConEmu
+## ConEmu
 
-#### Tasks:
+### Settings
 
-| task          | cmd          |
-| ------------- | ------------ |
-| {Ubuntu}      | `ubuntu`     |
-| {Ubuntu Here} | `ubuntu run` |
+* ► General
+  * dis "Inject ConEmuHk.dll ..."
+* ► Startup ► Tasks:
 
-## Ubuntu theme:
+| task          | cmd          | Options                     |
+| ------------- | ------------ | --------------------------- |
+| {Ubuntu}      | `ubuntu`     | Default, Taskbar jump lists |
+| {Ubuntu Here} | `ubuntu run` |                             |
 
-<https://superuser.com/questions/497240/ubuntu-purple-terminal-colors-in-conemu>
+* ► Startup ► Environment
+  * Delete, disable everything
 
-Color scheme Ubuntu exists. Do just the background part
+* Ubuntu Theme:
+
+  <https://superuser.com/questions/497240/ubuntu-purple-terminal-colors-in-conemu>
+
+  Color scheme Ubuntu exists. Do just the background part
+
+* ► General ► Confirm
+
+  * dis "When running process..."
+
+* ► General ► Task bar:
+
+  * en: "Always show TSA"
+
+* ► General ► Update:
+
+  * dis: Check on Startup
+  * release type: stable
+
+* ► Features ► Text cursor
+
+  * Horizontal (as console)
+
+* ► Integration
+
+  * "ConEmu Here": task "{Ubuntu Here}"
+
+* ► Keys ► Keyboard
+
+  * dis: "Win+Numbers"
+
+* ► Keys
+
+  - Dis: keys with `Ctrl`,  `Shift+Insert`
+
+  * `Shift+Insert` : "Paste clipboard contents"
+  * (`Win+N` from autohotkey)
+
+* ► Keys ► Paste
+
+  * En: "Automatically remove newline when pasting single line"
 
 ## X Server & Copy-Paste
 
