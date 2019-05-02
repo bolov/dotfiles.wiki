@@ -307,6 +307,8 @@ In Windows: Install [VcXSrv](https://sourceforge.net/projects/vcxsrv/)
 
 In WSL: in `.bashrc`: `export DISPLAY=0.0`
 
+Start with `XLaunch`
+
 ### Clipboard
 
 ```bash
