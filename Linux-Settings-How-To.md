@@ -260,7 +260,7 @@ options= "dmask=002,metadata"
 
 When mounting host fs:
 
-* `dmask=002` mask the other write permissions on folders so that `ls` doesn't show a blue background for them 
+* `dmask=002` mask the other write permissions on folders so that `ls` doesn't show a blue background for them
 * `metadata` allows to change permissions `chmod`. Without it all files have the execute permission
 
 More: <https://devblogs.microsoft.com/commandline/chmod-chown-wsl-improvements/>
@@ -298,6 +298,7 @@ Terminals tested:
 | {Ubuntu Here} | `ubuntu run` |                             |
 
 * ► Startup ► Environment
+
   * Delete, disable everything
 
 * Ubuntu Theme:
@@ -336,7 +337,7 @@ Terminals tested:
   - Dis: keys with `Ctrl`,  `Shift+Insert`
 
   * `Shift+Insert` : "Paste clipboard contents"
-  * (`Win+N` from autohotkey)
+  * dis `Win-N` (`Win+N` from autohotkey)
 
 * ► Keys ► Paste
 
@@ -380,6 +381,85 @@ sudo apt install vim-gnome
 ```
 
 <https://superuser.com/questions/1291425/windows-subsystem-linux-make-vim-use-the-clipboard>
+
+# Windows
+
+## Chocolatey
+
+```
+choco install ^
+:: media ^
+	vlc
+	serviio
+	utorrent
+	qbittorrent
+	firefox
+	opera
+	skype
+
+	mp3tag
+	mkvtoolnix
+	mediainfo
+	imgburn
+	libreoffice-fresh
+	gimp
+
+:: superuser ^
+	f.lux
+
+	autohotkey
+	greenshot
+	ultrasearch
+	bulkrenameutility
+	7zip
+
+	treesizefree
+	windirstat
+	sysinternals
+	procexp
+	openhardwaremonitor
+	speccy
+	cpu-z
+	gpu-z
+	:: speedfan :: not working
+
+	gnucash
+
+:: dev ^
+	notepadplusplus
+	typora
+	atom
+	vscode
+
+	conemu
+	vcxsrv
+
+	git
+	git-lfs
+	:: cygwin
+
+	virtualbox
+	teamviewer
+	winscp
+	putty
+
+	filezilla
+	filezilla.server
+
+	innosetup
+
+	wireshark
+
+:: programming
+	nodejs
+	python2
+	python3
+	jre8
+	jdk8
+
+```
+
+
 
 OS
 ==
