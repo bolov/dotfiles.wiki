@@ -224,13 +224,13 @@ ls -al /dev/disk/by-label
 ```
 
 
-mount in /media/<uuid> (don't have udisks):
+mount in `/media/<uuid> `(don't have udisks):
 
 ```sh
 /usr/bin/udisks --mount /dev/disk/by-uuid/1313-F422
 ```
 
-mount in /media/user/<uuid> (like nautilus):
+mount in `/media/user/<uuid>` (like nautilus):
 
 ```sh
 udisksctl mount --block-device /dev/disk/by-uuid/<uuid>
@@ -240,6 +240,23 @@ automount on login:<br/>
 from GUI: Startup Applications
 
 # Windows Subsystem for Windows (WSL)
+
+## Change username
+
+```powershell
+ubuntu config --default-user root
+```
+
+```shell
+usermod -l <newname> -d /home/<newname> -m <oldname>
+groupmod -n <newgroup> <oldgroup>
+```
+
+```powershell
+ubuntu config --default-user <newname>
+```
+
+
 
 ## Ubuntu
 
@@ -258,12 +275,18 @@ Create and edit `/etc/wsl.conf`
 options= "dmask=002,metadata"
 ```
 
-When mounting host fs:
+When mounting host fat32/ntfs fs:
 
 * `dmask=002` mask the other write permissions on folders so that `ls` doesn't show a blue background for them
 * `metadata` allows to change permissions `chmod`. Without it all files have the execute permission
 
 More: <https://devblogs.microsoft.com/commandline/chmod-chown-wsl-improvements/>
+
+## Restart WSL
+
+Usually it restarts when all closing all windows
+
+restart service `LxssManager`
 
 ## Terminal
 
@@ -349,7 +372,7 @@ Terminals tested:
 
 In Windows: Install [VcXSrv](https://sourceforge.net/projects/vcxsrv/)
 
-In WSL: in `.bashrc`: `export DISPLAY=0.0`
+In WSL: in `.bashrc`: `export DISPLAY=:0.0`
 
 Start with `XLaunch`
 
@@ -408,9 +431,10 @@ choco install ^
 	f.lux
 
 	autohotkey
-	greenshot
+	ds4windows
 	ultrasearch
 	bulkrenameutility
+	greenshot
 	7zip
 
 	treesizefree
@@ -421,7 +445,7 @@ choco install ^
 	speccy
 	cpu-z
 	gpu-z
-	:: speedfan :: not working
+	speedfan
 
 	gnucash
 
