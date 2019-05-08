@@ -25,9 +25,11 @@ ln -s ~/.dotfiles/shell/profile ~/.profile
 ln -s ~/.dotfiles/shell/bashrc ~/.bashrc
 ln -s ~/.dotfiles/shell/inputrc ~/.inputrc
 
-ln -s ~/.dotfiles/git/gitconfig ~/.gitconfig
-
 ln -s ~/.dotfiles/vim/vimrc ~/.vimrc
+ln -s -v ~/.dotfiles/vim/colors/* ~/.vim/colors/
+
+ln -s ~/.dotfiles/git/gitconfig ~/.gitconfig
+ln -s ~/.dotfiles/ssh/config ~/.ssh/config
 ```
 
 Bash

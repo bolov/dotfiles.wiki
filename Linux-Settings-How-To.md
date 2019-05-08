@@ -195,14 +195,20 @@ sudo apt-get install -f
 
 For remote package
 
-```sh
+```shell
+# about remote package
 apt-cache show PACKAGE
-```
-
-For local package
-
-```sh
+# about installed package
 dpkg -s PACKAGE
+
+# list installed
+apt list --installed
+
+# files installed
+dpkg-query -L <package_name>
+
+# files a .deb file will install
+dpkg-deb -c <package_name.deb>
 ```
 
 File system
@@ -255,8 +261,6 @@ groupmod -n <newgroup> <oldgroup>
 ```powershell
 ubuntu config --default-user <newname>
 ```
-
-
 
 ## Ubuntu
 
@@ -329,6 +333,10 @@ Terminals tested:
   <https://superuser.com/questions/497240/ubuntu-purple-terminal-colors-in-conemu>
 
   Color scheme Ubuntu exists. Do just the background part
+
+* ► General ► Size & Pos
+
+  * Dis "Long console output" or use a smaller value (e.g. `3000`). This fixes the bug of slow start ("starting root process")
 
 * ► General ► Confirm
 
@@ -405,7 +413,15 @@ sudo apt install vim-gnome
 
 <https://superuser.com/questions/1291425/windows-subsystem-linux-make-vim-use-the-clipboard>
 
-# Windows
+### High DPI
+
+`GDK_SCALE` - scale for all windows
+
+`GDK_DPI_SCALE` floating point for text (only) for dpi aware apps
+
+<https://superuser.com/questions/1370361/blurry-fonts-on-using-windows-default-scaling-with-wsl-gui-applications-hidpi>
+
+<https://developer.gnome.org/gtk3/stable/gtk-x11.html>
 
 ## Chocolatey
 
@@ -553,6 +569,14 @@ Git
 http://git-scm.com/book/en/v1/Git-Basics-Tips-and-Tricks
 
 https://github.com/git/git/blob/master/contrib/completion/git-completion.bash
+
+### SSH keygen
+
+```
+ ssh-keygen -t rsa -b 4096 -C "mail machine"
+```
+
+
 
 Git Cheat Sheet
 ---------------
@@ -760,6 +784,14 @@ snv list <url>/branches/
 
 VIM
 ----
+
+### NVIM
+
+```
+:help nvim-from-vim
+```
+
+
 
 ### Plugins
 
