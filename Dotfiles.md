@@ -25,8 +25,11 @@ ln -sv ~/.dotfiles/shell/profile ~/.profile
 ln -sv ~/.dotfiles/shell/bashrc ~/.bashrc
 ln -sv ~/.dotfiles/shell/inputrc ~/.inputrc
 
+ln -sv ~/.dotfiles/others/tmux.conf ~/.tmux.conf
+
 ln -sv ~/.dotfiles/vim/vimrc ~/.vimrc
-ln -sv -v ~/.dotfiles/vim/colors/* ~/.vim/colors/
+mkdir -p ~/.vim/colors
+ln -sv ~/.dotfiles/vim/colors/* ~/.vim/colors/
 
 ln -sv ~/.dotfiles/git/gitconfig ~/.gitconfig
 ln -sv ~/.dotfiles/ssh/config ~/.ssh/config
