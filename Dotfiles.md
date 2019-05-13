@@ -20,16 +20,16 @@ Personal configuration files for Ubuntu.
 ## All
 
 ```bash
-ln -s ~/.dotfiles/shell/bash_profile ~/.bash_profile
-ln -s ~/.dotfiles/shell/profile ~/.profile
-ln -s ~/.dotfiles/shell/bashrc ~/.bashrc
-ln -s ~/.dotfiles/shell/inputrc ~/.inputrc
+ln -sv ~/.dotfiles/shell/bash_profile ~/.bash_profile
+ln -sv ~/.dotfiles/shell/profile ~/.profile
+ln -sv ~/.dotfiles/shell/bashrc ~/.bashrc
+ln -sv ~/.dotfiles/shell/inputrc ~/.inputrc
 
-ln -s ~/.dotfiles/vim/vimrc ~/.vimrc
-ln -s -v ~/.dotfiles/vim/colors/* ~/.vim/colors/
+ln -sv ~/.dotfiles/vim/vimrc ~/.vimrc
+ln -sv -v ~/.dotfiles/vim/colors/* ~/.vim/colors/
 
-ln -s ~/.dotfiles/git/gitconfig ~/.gitconfig
-ln -s ~/.dotfiles/ssh/config ~/.ssh/config
+ln -sv ~/.dotfiles/git/gitconfig ~/.gitconfig
+ln -sv ~/.dotfiles/ssh/config ~/.ssh/config
 ```
 
 Bash

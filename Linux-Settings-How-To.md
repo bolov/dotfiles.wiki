@@ -1,4 +1,4 @@
-*please scuzați romgleza*
+*git please scuzați romgleza*
 
 Linux: Settings, How To
 =======================
@@ -90,7 +90,7 @@ Linux: Settings, How To
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-Ubuntu - system & settings
+Ubuntu - system and settings
 ==========================
 
 System settings
@@ -304,12 +304,12 @@ od -c
 
 Terminals tested:
 
-| Terminal       | About   | Pro          | Con                                                    |
-| -------------- | ------- | ------------ | ------------------------------------------------------ |
-| Cmder          |         |              | is ConEmu plus other features (bash, readline related) |
-| ConEmu         | best    |              |                                                        |
-| Terminus       | node.js | pretty       | slow to start                                          |
-| FluentTerminal | UWP     | looks modern | resize, `clear` doesn't work                           |
+| Terminal       | About   | Pro                 | Con                                                          |
+| -------------- | ------- | ------------------- | ------------------------------------------------------------ |
+| Cmder          |         |                     | is ConEmu plus other features (bash, readline related)       |
+| ConEmu         |         | ctrl shortcuts work | mouse not working n vim, no true colors support on wsl (apparently wsl is at fault), messed up vim themes, vim scrolling messes up background color. On some machines/configurations slow to start |
+| Terminus       | node.js | pretty              | slow to start                                                |
+| FluentTerminal | UWP     | looks modern        | resize, `clear` doesn't work                                 |
 
 ## ConEmu
 
@@ -374,7 +374,55 @@ Terminals tested:
 
   * En: "Automatically remove newline when pasting single line"
 
-## X Server & Copy-Paste
+## Gnome Terminal
+
+The best of the best of the best
+
+### Instalation
+
+1. Install X Server (on windows). See [X Server and Copy-Paste](#X Server and Copy-Paste)
+
+2. install dbus
+
+   ```sh
+   sudo apt install dbus-x11
+   sudo systemd-machine-id-setup # this appear not not be needed. no ideea what it does
+   ```
+
+3. set display
+
+   ```sh
+   export DISPLAY=localhost:0
+   # or
+   export DISPLAY=:0
+   ```
+
+4. install gnome-terminal
+
+   ```
+   sudo apt install gnome-terminal
+   ```
+
+[Configuring a pretty and usable terminal emulator for WSL](<https://blog.ropnop.com/configuring-a-pretty-and-usable-terminal-emulator-for-wsl/>)
+
+### Add Terminal Here in explorer context menu
+
+For folder background (right-click on an empty space in a folder): `Computer\HKEY_CLASSES_ROOT\Directory\Background\shell`
+
+For folder right-click: `Computer\HKEY_CLASSES_ROOT\Directory\Background\shell`
+
+* add key `WSL Ubuntu Terminal`
+  * `(Default)` value: `WSL Ubuntu Terminal`
+  * `Icon` value: `<path-to-icon`
+  * optional `Extended` value. If present, the menu appears only on <kbd>SHIFT-RightClick</kbd>
+  * `command` key
+    * `(Default)` value: `"<path>\wsl-start-x-app.exe" gnome-terminal`
+
+### Themes
+
+<https://github.com/Mayccoll/Gogh>
+
+## X Server and Copy-Paste
 
 ### X Server
 
@@ -422,6 +470,24 @@ sudo apt install vim-gnome
 <https://superuser.com/questions/1370361/blurry-fonts-on-using-windows-default-scaling-with-wsl-gui-applications-hidpi>
 
 <https://developer.gnome.org/gtk3/stable/gtk-x11.html>
+
+### Troubleshooting
+
+- error `# Couldn't connect to accessibility bus: Failed to connect to socket /tmp/dbus-JlcoEvenWP: Connection refused`
+
+  ```sh
+  export NO_AT_BRIDGE=1
+  ```
+
+- setting that helps with latency and speed of X-Server. Apparently it's not needed for nvidia drivers.
+
+  ```shell
+  export LIBGL_ALWAYS_INDIRECT=1
+  ```
+
+[Ubuntu 18.04, DBUS Fix Instructions with Troubleshooting](<https://www.reddit.com/r/bashonubuntuonwindows/comments/9lpc0o/ubuntu_1804_dbus_fix_instructions_with/>)
+
+[X applications warn “Couldn't connect to accessibility bus:” on stderr](https://unix.stackexchange.com/questions/230238/x-applications-warn-couldnt-connect-to-accessibility-bus-on-stderr)
 
 ## Chocolatey
 
@@ -501,6 +567,24 @@ choco install ^
 
 
 
+# Windows
+
+## Visual Studio Tools
+
+The work only from Developer Command Prompt for VS
+
+To make them work in a normal prompt: put this at the top of the `.bat` file or execute in the `cmd` console:
+
+```
+call  "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"
+```
+
+### Compilation
+
+```powershell
+devenv <file.sln> /Build "Release|x64" /Project <name-of-project>
+```
+
 OS
 ==
 
@@ -525,19 +609,78 @@ http://stackoverflow.com/q/2235173
 Applications
 ============
 
-Shell & BASH
+Shells & Bash
 ----
 
+### Types of shells
+
++ login shell
+
+  When you *login* (type username and password) via console, either locally, or remotely via ssh
+
+  `.bash_profile` / `.profile` is executed
+
++ non-login shell
+
+  if you’ve already logged into your machine and open a new shell
+
+  `.bashrc` is executed if interactive
+
+* interactive
+
+  commands are run with user-interaction from keyboard. E.g. the shell can prompt the user to enter input
+
+* non-interactive
+
+  the shell is probably run from an automated process so it can't assume if can request input or that someone will see the output.
+
+You can detect if you are in an interactive or non-interactive shell with
+
+```bash
+[[ $- == *i* ]] && echo 'Interactive' || echo 'not-interactive'
+```
+
+To detect if you are in a login shell or not you have to use the `shopt` command.
+
+```bash
+shopt -q login_shell && echo 'login' || echo 'not-login'
+# or
+shopt | grep login_shell
+```
+
+[Different shell types: interactive, non-interactive, login](https://www.vanimpe.eu/2014/01/18/different-shell-types-interactive-non-interactive-login/)
+
+[What is the difference between interactive shells, login shells, non-login shell and their use cases?](https://unix.stackexchange.com/questions/50665/what-is-the-difference-between-interactive-shells-login-shells-non-login-shell)
+
+### Man bash
+
+From man
+
+- `bash_profile` if login
+- `bash_rc` if interactive non-login
+
+| login     | interactive     | files          |
+| --------- | --------------- | -------------- |
+| login     | interactive     | `bash_profile` |
+| login     | non-interactive | `bash_profile` |
+| non-login | interactive     | `bashrc`       |
+| non-login | non-interactive |                |
+
+### Examples
+
+| command                                          | login     | interactive     | files           |
+| ------------------------------------------------ | --------- | --------------- | --------------- |
+| system start                                     | login     | interactive     | `.bash_profile` |
+| `ssh user@machine`                               | login     | interactive     | `.bash_profile` |
+| `ssh user@machine "command"`                     | non-login | non-interactive | `bashrc`        |
+| `scp`                                            | non-login | non-interactive | `bashrc`        |
+| `ubuntu` (from cmd)                              | login     | interactive     | `bash_profile`  |
+| `bash` (while in interactive bash)               | non-login | interactive     | `bashrc`        |
+| `bash -c "command"` (while in interactive bash)  | non-login | non-interactive | -               |
+| `bash -ic "command"` (while in interactive bash) | non-login | interactive     | `bashrc`        |
+| `bash -lc "command"` (while in interactive bash) | login     | non-interactive | `bash_profile`  |
+
 ### Config files
-
-When:
-
- - `~/.profile`: se execută la login: locally or ssh remote, etc.
-                 Sigur pentru programe pornite cu dash
- - `~/.bashrc`: se execută când pornești un terminal, bash
-
-
-What:
 
  - `~/.bash_profile` should be super-simple and just load `.profile` and
     `.bashrc` (in that order)
@@ -575,8 +718,6 @@ https://github.com/git/git/blob/master/contrib/completion/git-completion.bash
 ```
  ssh-keygen -t rsa -b 4096 -C "mail machine"
 ```
-
-
 
 Git Cheat Sheet
 ---------------
@@ -663,7 +804,79 @@ git push --recursive-submodules=[check | on-demand]
 ### Rebase
 
 ```sh
-git rebase <upstream> [<branch>]
+git rebase [--onto <newbase>] <upstream> [<branch>]
+```
+
+```
+git rebase --onto <newparent> <oldparent> <until>
+```
+
+#### The Quick: git rebase
+
+```
+         Before                           After
+    A---B---C---F---G (branch)        A---B---C---F---G (branch)
+             \                                         \
+              D---E (HEAD)                              D---E (HEAD)
+```
+
+```shell
+git rebase branch
+```
+
+Meaning: rebase current branch on top of the latest commit from `<branch>` that is not from `HEAD`
+
+Take `D` - the first commit after the branching point and and *rebase it* (i.e. *change its parent*)  on G
+
+#### The Precise: git rebase --onto with 2 arguments
+
+```
+         Before                           After
+    A---B---C---F---G (branch)        A---B---C---F---G (branch)
+             \                                     \
+              D---E---H---I (HEAD)                  E---H---I (HEAD)
+```
+
+```shell
+git rebase --onto F D
+```
+
+Meaning:  *change the parent* of `E` from `D` to `F`
+
+```shell
+git rebase --onto <newparent> <oldparent>
+```
+
+Other example
+
+````
+          Before                       After
+    A---B---C---E---F (HEAD)        A---B---F (HEAD)
+````
+
+```shell
+git rebase --onto B E
+```
+
+or rebase `HEAD` on top of `B` where the old parent was `E`.
+
+#### The Surgeon: git rebase --onto with 3 arguments
+
+```
+         Before                                     After
+    A---B---C---F---G (branch)                A---B---C---F---G (branch)
+             \                                             \
+              D---E---H---I (HEAD)                          E---H (HEAD)
+```
+
+```shell
+git rebase --onto F D H
+```
+
+Rebase the range of commits whose parent is `D` up to `H` on top of `F`.
+
+```shell
+git rebase --onto <newparent> <oldparent> <until>
 ```
 
 #### Example 1
@@ -707,6 +920,30 @@ o---o---o---o---o  master
      \
       o---o---o---o---o  next
 ```
+
+#### Example 3
+
+```
+                            H---I---J topicB
+                           /
+                  E---F---G  topicA
+                 /
+    A---B---C---D  master
+```
+
+```shell
+git rebase --onto master topicA topicB
+```
+
+```
+                 H'--I'--J'  topicB
+                /
+                | E---F---G  topicA
+                |/
+    A---B---C---D  master
+```
+
+
 
 ### Workflow
 
@@ -754,6 +991,54 @@ M1---M2---F1'---F2'---F3' master
                         D1'---D2'---D3'  debug
 ```
 
+### Line Endings
+
+`.gitattributes`
+
+```
+* text=auto eol=lf
+```
+
+#### To force normalization of eol
+
+**Make sure working tree is clean!**
+
+Some ways to do it. Some seem to not work
+
+* recommended, but seems to not work for me
+
+  ```sh
+  git add --renormalize .  # Update index with renormalized files
+  git status               # Show the files that will be normalized
+  git commit -m "Introduce end-of-line normalization"
+  ```
+
+* ```
+  git add --renormalize .  # Update index with renormalized files
+  git status               # Show the files that will be normalized
+  git commit -m "Introduce end-of-line normalization"
+  ```
+
+* this worked for me:
+
+  ```
+  git read-tree --empty   # Clean index, force re-scan of working directory
+  git add .
+  git status        # Show files that will be normalized
+  git commit -m "Introduce end-of-line normalization"
+  ```
+
+#### Update in working directory
+
+**Make sure working tree is clean!**
+
+```sh
+git rm --cached -r .
+git reset --hard
+```
+
+
+
 SVN
 ---
 
@@ -790,8 +1075,6 @@ VIM
 ```
 :help nvim-from-vim
 ```
-
-
 
 ### Plugins
 
@@ -1114,7 +1397,7 @@ Prequisites:
 sudo apt-get install libgmp-dev libmpfr-dev libmpc-dev
 ```
 
-LLVM & clang
+LLVM and clang
 ------------
 
 ### Install from source
@@ -1338,3 +1621,5 @@ Java libraries (outdated instructions)
 Apache POI
 
 - unziped to /usr/lib/apache-poi/
+
+[#X Server and Copy-Paste]: 
