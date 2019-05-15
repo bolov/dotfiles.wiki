@@ -286,6 +286,28 @@ When mounting host fat32/ntfs fs:
 
 More: <https://devblogs.microsoft.com/commandline/chmod-chown-wsl-improvements/>
 
+### Mount network location
+
+```bash
+if mountpoint -q /mnt/mount_point ; then
+    echo '/mnt/mount_point' already mounted
+    exit 1
+else
+    # single quotes are important (for correct backslash)
+    mount -t drvfs '\\server_name\share_name' /mnt/mount_point/ -o rw,noatime,uid=1000,dmask=2,metadata,case=off
+fi
+```
+
+automatic mounting (not tested)
+
+`/etc/fstab`
+
+```
+\\server_name\share_name /mnt/mount_point/ drvfs rw,noatime,uid=1000,dmask=2,metadata,case=off 0 0
+```
+
+
+
 ## Restart WSL
 
 Usually it restarts when all closing all windows
