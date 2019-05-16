@@ -19,6 +19,8 @@ Personal configuration files for Ubuntu.
 
 ## All
 
+### Linux
+
 ```bash
 ln -sv ~/.dotfiles/shell/bash_profile ~/.bash_profile
 ln -sv ~/.dotfiles/shell/profile ~/.profile
@@ -34,6 +36,17 @@ ln -sv ~/.dotfiles/vim/colors/* ~/.vim/colors/
 ln -sv ~/.dotfiles/git/gitconfig ~/.gitconfig
 ln -sv ~/.dotfiles/ssh/config ~/.ssh/config
 ```
+
+### Windows
+
+from `C:\Users\<user>\AppData\Roaming\Code - Insiders\User`
+
+```powershell
+mklink keybindings.json C:\Users\<user>\.dotfiles\vscode\keybindings.json
+mklink settings.json    C:\Users\<user>\.dotfiles\vscode\settings.json
+```
+
+
 
 Bash
 ----
