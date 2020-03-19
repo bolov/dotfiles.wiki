@@ -318,10 +318,16 @@ restart service `LxssManager`
 
 The WSL windows terminal doesn't pass <kbd>CTRL-digit</kbd> shortcuts so they don't work in Vim.
 
-To check shortcuts. In linux:
+To check sent keys (in linux):
 
 ```bash
+showkey -a
 od -c
+```
+Sometimes the terminal doesn't echo the characters inputted (but still executes the commands). [Shell does not show typed in commands](https://askubuntu.com/questions/171449/shell-does-not-show-typed-in-commands-reset-works-but-what-happened). In this case run
+
+```bash
+reset
 ```
 
 Terminals tested:
