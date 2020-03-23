@@ -276,6 +276,7 @@ Create and edit `/etc/wsl.conf`
 
 ```
 [automount]
+root = /
 options= "dmask=002,metadata"
 ```
 
