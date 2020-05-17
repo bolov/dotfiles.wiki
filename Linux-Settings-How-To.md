@@ -93,6 +93,19 @@ Linux: Settings, How To
 Ubuntu - system and settings
 ==========================
 
+User config
+-----------
+
+### Allow dot in username
+
+Edit `/etc/adduser.conf`:
+
+```
+# check user and group names also against this regular expression.
+#NAME_REGEX="^[a-z][-a-z0-9_]*\$"
+NAME_REGEX='^[a-z][-a-z0-9_.]*$'
+```
+
 System settings
 ---------------
 
