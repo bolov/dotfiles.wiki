@@ -150,7 +150,7 @@ In vim:
 ### Powerline
 
 ```
-pip3 install powerline-status
+pip3 install powerline-status powerline-gitstatus
 ```
 
 Ubuntu - system and settings
