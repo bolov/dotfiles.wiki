@@ -90,6 +90,69 @@ Linux: Settings, How To
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+Install
+=======
+
+### Clone
+
+```sh
+git clone git@github.com:bolov/dotfiles.git ~/.dotfiles
+```
+
+### Create links
+
+```sh
+ln -sv ~/.dotfiles/shell/bash_profile ~/.bash_profile
+ln -sv ~/.dotfiles/shell/profile ~/.profile
+ln -sv ~/.dotfiles/shell/bashrc ~/.bashrc
+ln -sv ~/.dotfiles/shell/inputrc ~/.inputrc
+
+ln -sv ~/.dotfiles/others/tmux.conf ~/.tmux.conf
+
+ln -sv ~/.dotfiles/powerline ~/.config/powerline
+
+ln -sv ~/.dotfiles/vim/vimrc ~/.vimrc
+mkdir -p ~/.vim/colors
+ln -sv ~/.dotfiles/vim/colors/* ~/.vim/colors/
+mkdir -p ~/.config/nvim
+ln -sv ~/.dotfiles/vim/nvim_init.vim ~/.config/nvim/init.vim
+
+ln -sv ~/.dotfiles/git/gitconfig ~/.gitconfig
+ln -sv ~/.dotfiles/ssh/config ~/.ssh/config
+```
+
+### Install packages
+
+```sh
+sudo apt update
+sudo apt install neovim python3-pip tree
+```
+
+### Fzf
+
+```
+git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
+~/.fzf/install
+```
+
+### Vim
+
+```sh
+git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
+```
+
+In vim:
+
+```
+:PluginInstall
+```
+
+### Powerline
+
+```
+pip3 install powerline-status
+```
+
 Ubuntu - system and settings
 ==========================
 
@@ -118,6 +181,8 @@ Edit `/etc/adduser.conf`:
 #NAME_REGEX="^[a-z][-a-z0-9_]*\$"
 NAME_REGEX='^[a-z][-a-z0-9_.]*$'
 ```
+### Change hostname
+
 
 SSH
 ----
