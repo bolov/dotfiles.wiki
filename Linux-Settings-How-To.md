@@ -96,6 +96,19 @@ Ubuntu - system and settings
 User config
 -----------
 
+### Create user
+
+```sh
+useradd mihail.balan
+```
+
+### Add user to sudoers
+
+```
+usermod -aG sudo mihail.balan
+```
+
+
 ### Allow dot in username
 
 Edit `/etc/adduser.conf`:
@@ -106,6 +119,62 @@ Edit `/etc/adduser.conf`:
 NAME_REGEX='^[a-z][-a-z0-9_.]*$'
 ```
 
+SSH
+----
+
+### Create ssh key pairs
+
+On client
+
+```sh
+ssh-keygen -t ecdsa -b 521
+```
+
+### Allow password auth
+
+In server edit `/etc/ssh/sshd_config`
+
+```
+PasswordAuthentication yes
+```
+
+### Restart the SSH service.
+
+```sh
+sudo service ssh restart
+```
+
+### Copy key
+
+```sh
+ssh-copy-id -i ~/.ssh/key.pub user@host
+```
+
+### Enable key auth
+
+In server edit `/etc/ssh/sshd_config`
+
+```
+PubkeyAuthentication yes
+PasswordAuthentication no
+```
+
+Restart sshd server
+
+### Troubleshooting
+
+On client make sure keys have permissions:
+
+```sh
+chmod 600 key     #rw-------
+chmod 644 key.pub #rw-r--r--
+```
+
+On server make sure `authorized_keys` has permission:
+
+```
+chmod 600 ~/.ssh/authorized_keys
+```
 System settings
 ---------------
 
