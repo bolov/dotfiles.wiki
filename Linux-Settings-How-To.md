@@ -1,15 +1,33 @@
-*git please scuzați romgleza*
+*please scuzați romgleza*
 
+<!-- omit in toc -->
 Linux: Settings, How To
 =======================
 
 **Table of contents**
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-
-
-- [Ubuntu - system & settings](#ubuntu---system--settings)
+- [Install](#install)
+    - [Clone](#clone)
+    - [Create links](#create-links)
+    - [Install packages](#install-packages)
+    - [Fzf](#fzf)
+    - [Vim](#vim)
+    - [Powerline](#powerline)
+- [Shortcuts](#shortcuts)
+  - [Tmux](#tmux)
+- [Ubuntu - system and settings](#ubuntu---system-and-settings)
+  - [User config](#user-config)
+    - [Create user](#create-user)
+    - [Add user to sudoers](#add-user-to-sudoers)
+    - [Allow dot in username](#allow-dot-in-username)
+    - [Change hostname](#change-hostname)
+  - [SSH](#ssh)
+    - [Create ssh key pairs](#create-ssh-key-pairs)
+    - [Allow password auth](#allow-password-auth)
+    - [Restart the SSH service.](#restart-the-ssh-service)
+    - [Copy key](#copy-key)
+    - [Enable key auth](#enable-key-auth)
+    - [Troubleshooting](#troubleshooting)
   - [System settings](#system-settings)
   - [Compiz](#compiz)
   - [Nvidia drivers](#nvidia-drivers)
@@ -19,14 +37,39 @@ Linux: Settings, How To
   - [File system](#file-system)
     - [Mount partitions](#mount-partitions)
 - [Windows Subsystem for Windows (WSL)](#windows-subsystem-for-windows-wsl)
-  - [Mounting](#mounting)
+  - [Change username](#change-username)
+  - [Ubuntu](#ubuntu)
+  - [Mounting FS](#mounting-fs)
+    - [Mount network location](#mount-network-location)
+  - [Restart WSL](#restart-wsl)
+  - [Terminal](#terminal)
+  - [ConEmu](#conemu)
+    - [Settings](#settings)
+  - [Gnome Terminal](#gnome-terminal)
+    - [Instalation](#instalation)
+    - [Add Terminal Here in explorer context menu](#add-terminal-here-in-explorer-context-menu)
+    - [Themes](#themes)
+  - [X Server and Copy-Paste](#x-server-and-copy-paste)
+    - [X Server](#x-server)
+    - [Clipboard](#clipboard)
+      - [Vim](#vim-1)
+    - [High DPI](#high-dpi)
+    - [Troubleshooting](#troubleshooting-1)
+  - [Chocolatey](#chocolatey)
+- [Windows](#windows)
+  - [Visual Studio Tools](#visual-studio-tools)
+    - [Compilation](#compilation)
 - [OS](#os)
   - [File paths terminology](#file-paths-terminology)
 - [Applications](#applications)
-  - [BASH](#bash)
+  - [Shells & Bash](#shells--bash)
+    - [Types of shells](#types-of-shells)
+    - [Man bash](#man-bash)
+    - [Examples](#examples)
     - [Config files](#config-files)
   - [Git](#git)
     - [git bash completion](#git-bash-completion)
+    - [SSH keygen](#ssh-keygen)
   - [Git Cheat Sheet](#git-cheat-sheet)
     - [Remote](#remote)
       - [Show remote url](#show-remote-url)
@@ -40,37 +83,45 @@ Linux: Settings, How To
         - [Workin on a submodule](#workin-on-a-submodule)
         - [Publishing Submodule Changes](#publishing-submodule-changes)
     - [Rebase](#rebase)
+      - [The Quick: git rebase](#the-quick-git-rebase)
+      - [The Precise: git rebase --onto with 2 arguments](#the-precise-git-rebase---onto-with-2-arguments)
+      - [The Surgeon: git rebase --onto with 3 arguments](#the-surgeon-git-rebase---onto-with-3-arguments)
       - [Example 1](#example-1)
       - [Example 2](#example-2)
+      - [Example 3](#example-3)
     - [Workflow](#workflow)
       - [Debug & Fix branches. Rebasing](#debug--fix-branches-rebasing)
+    - [Line Endings](#line-endings)
+      - [To force normalization of eol](#to-force-normalization-of-eol)
   - [SVN](#svn)
-  - [VIM](#vim)
+  - [VIM](#vim-2)
+    - [NVIM](#nvim)
     - [Plugins](#plugins)
       - [Vundle](#vundle)
+        - [Local plugins with Vundle:](#local-plugins-with-vundle)
       - [clang complete](#clang-complete)
       - [Eclim](#eclim)
       - [buffkill](#buffkill)
-      - [fzf](#fzf)
+      - [fzf](#fzf-1)
       - [YouCompleteMe](#youcompleteme)
       - [csope](#csope)
       - [ctags](#ctags)
       - [clang format](#clang-format)
   - [Apache Ant](#apache-ant)
-    - [Install](#install)
+    - [Install](#install-1)
   - [Chrome](#chrome)
   - [LastFM Scrobbler](#lastfm-scrobbler)
   - [ProjectM](#projectm)
   - [OSDLyrics](#osdlyrics)
   - [Music Brainz Picard](#music-brainz-picard)
   - [Cue Splitter](#cue-splitter)
-  - [FZF](#fzf)
+  - [FZF](#fzf-2)
   - [OpenGL](#opengl)
   - [GCC](#gcc)
     - [Linking](#linking)
     - [Get gcc build options and default directories](#get-gcc-build-options-and-default-directories)
     - [Install from sources](#install-from-sources)
-  - [LLVM & clang](#llvm--clang)
+  - [LLVM and clang](#llvm-and-clang)
     - [Install from source](#install-from-source)
       - [Various](#various)
       - [Example install 3.7.1 final](#example-install-371-final)
@@ -152,6 +203,30 @@ In vim:
 ```
 pip3 install powerline-status powerline-gitstatus
 ```
+
+Shortcuts
+=========================
+
+Tmux
+----
+
+| Action                             | Key                                                          |
+| ---------------------------------- | ------------------------------------------------------------ |
+| Prefix                             | <kbd>CTRL</kbd><kbd>A</kbd>                                  |
+| **Navigate**                       |                                                              |
+| Previous/Next Session              | <kbd>ALT</kbd><kbd>SHIFT</kbd><kbd>K</kbd> /<kbd>J</kbd>     |
+| Previous/Next Window               | <kbd>ALT</kbd><kbd>SHIFT</kbd><kbd>H</kbd> /<kbd>L</kbd>     |
+| Navigate Pane                      | <kbd>Prefix</kbd><kbd>H</kbd>/<kbd>J</kbd>/<kbd>K</kbd>/<kbd>L</kbd> |
+| Navigate Pane (with vim awareness) | <kbd>ALT</kbd><kbd>H</kbd>/<kbd>J</kbd>/<kbd>K</kbd>/<kbd>L</kbd> |
+| Choose Session                     | <kbd>Prefix</kbd><kbd>S</kbd>                                |
+| Choose Window                      | <kbd>Prefix</kbd><kbd>W</kbd>                                |
+| Zoom Pane                          | <kbd>Prefix</kbd><kbd>Z</kbd>                                |
+| **Create**                         |                                                              |
+| New window                         | <kbd>Prefix</kbd><kbd>C</kbd>                                |
+| Split Pane Horizontally            | <kbd>Prefix</kbd><kbd>%</kbd>                                |
+| Split Pane Vertically              | <kbd>Prefix</kbd><kbd>"</kbd>                                |
+
+
 
 Ubuntu - system and settings
 ==========================
@@ -1798,4 +1873,4 @@ Apache POI
 
 - unziped to /usr/lib/apache-poi/
 
-[#X Server and Copy-Paste]: 
+[#X Server and Copy-Paste]:
