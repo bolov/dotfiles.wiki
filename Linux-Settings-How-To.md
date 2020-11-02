@@ -228,6 +228,8 @@ Tmux
 | Split Pane Vertically              | <kbd>Prefix</kbd><kbd>"</kbd>                                |
 | Rename Session                     | <kbd>Prefix</kbd><kbd>$</kbd>                                |
 | Rename Window                      | <kbd>Prefix</kbd><kbd>,</kbd>                                |
+| Save Environment                   | <kbd>Prefix</kbd><kbd>CTRL</kbd><kbd>S</kbd>                 |
+| Restore Environment                | <kbd>Prefix</kbd><kbd>CTRL</kbd><kbd>R</kbd>                 |
 
 
 
