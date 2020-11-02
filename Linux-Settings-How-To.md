@@ -210,9 +210,10 @@ Shortcuts
 Tmux
 ----
 
-| Action                             | Key                                                          |
+| Action                             | Key / Command                                                |
 | ---------------------------------- | ------------------------------------------------------------ |
 | Prefix                             | <kbd>CTRL</kbd><kbd>A</kbd>                                  |
+| List shortcuts                     | `tmux list-keys`                                             |
 | **Navigate**                       |                                                              |
 | Previous/Next Session              | <kbd>ALT</kbd><kbd>SHIFT</kbd><kbd>K</kbd> /<kbd>J</kbd>     |
 | Previous/Next Window               | <kbd>ALT</kbd><kbd>SHIFT</kbd><kbd>H</kbd> /<kbd>L</kbd>     |
@@ -221,10 +222,12 @@ Tmux
 | Choose Session                     | <kbd>Prefix</kbd><kbd>S</kbd>                                |
 | Choose Window                      | <kbd>Prefix</kbd><kbd>W</kbd>                                |
 | Zoom Pane                          | <kbd>Prefix</kbd><kbd>Z</kbd>                                |
-| **Create**                         |                                                              |
+| **Manage**                         |                                                              |
 | New window                         | <kbd>Prefix</kbd><kbd>C</kbd>                                |
 | Split Pane Horizontally            | <kbd>Prefix</kbd><kbd>%</kbd>                                |
 | Split Pane Vertically              | <kbd>Prefix</kbd><kbd>"</kbd>                                |
+| Rename Session                     | <kbd>Prefix</kbd><kbd>$</kbd>                                |
+| Rename Window                      | <kbd>Prefix</kbd><kbd>,</kbd>                                |
 
 
 
