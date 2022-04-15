@@ -971,8 +971,13 @@ https://github.com/git/git/blob/master/contrib/completion/git-completion.bash
 
 ### SSH keygen
 
+https://docs.github.com/es/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key
+
 ```
- ssh-keygen -t rsa -b 4096 -C "mail machine"
+ssh-keygen -t ed25519 -C "your_email@example.com machine"
+
+// legacy:
+ssh-keygen -t rsa -b 4096 -C "mail machine"
 ```
 
 Git Cheat Sheet
